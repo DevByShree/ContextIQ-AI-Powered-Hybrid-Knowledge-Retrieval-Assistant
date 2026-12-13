@@ -6,7 +6,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Django](https://img.shields.io/badge/Django_REST-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.django-rest-framework.org/)
 [![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector_DB-FF6B6B?style=for-the-badge)](https://www.trychroma.com/)
-[![Groq](https://img.shields.io/badge/Groq-LLM_API-F55036?style=for-the-badge)](https://groq.com/)
+[![Gemini](https://img.shields.io/badge/Gemini-3.8_Flash-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/gemini-api/docs)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
@@ -44,7 +44,7 @@
 ## ✨ Key Features
 
 - 🔀 **Hybrid Retrieval** — Combines BM25 keyword search + ChromaDB semantic vector search for maximum recall and precision
-- ⚡ **Groq-Powered LLM** — Ultra-fast inference using Groq's LPU for near real-time response generation
+- ⚡ **Gemini-Powered LLM** — Response generation with Google's Gemini 3.8 Flash
 - 📄 **Document Ingestion** — Upload and index custom documents (PDF, TXT, DOCX) into the knowledge base
 - 🧮 **Score Fusion Ranking** — Reciprocal Rank Fusion (RRF) merges results from both retrieval methods intelligently
 - 🧱 **Django REST Backend** — Clean, modular REST API with proper serialization and error handling
@@ -62,7 +62,7 @@
 | **Vector DB** | ChromaDB | Semantic embedding storage and retrieval |
 | **Embeddings** | Sentence Transformers (`all-MiniLM-L6-v2`) | Dense vector generation |
 | **Keyword Search** | BM25 (rank_bm25) | Sparse lexical retrieval |
-| **LLM API** | Groq (LLaMA3 / Mixtral) | Response generation |
+| **LLM API** | Google Gemini API (`gemini-3.8-flash`) | Response generation |
 | **Frontend** | HTML, CSS, JavaScript | User interface |
 | **Containerization** | Docker, Docker Compose | Deployment |
 
@@ -98,7 +98,7 @@ flowchart TD
 
     G --> H
 
-    subgraph LLM ["🤖 Groq LLM"]
+    subgraph LLM ["🤖 Gemini 3.8 Flash"]
         H[Prompt Construction + Inference]
     end
 
@@ -123,7 +123,7 @@ sequenceDiagram
     participant B as 📝 BM25 Engine
     participant C as 🧠 ChromaDB
     participant R as ⚖️ RRF Ranker
-    participant G as 🤖 Groq LLM
+    participant G as 🤖 Gemini
 
     U->>F: Enters query
     F->>D: POST /api/query { "query": "..." }
@@ -148,7 +148,7 @@ sequenceDiagram
 - Python 3.10+
 - pip / virtualenv
 - Docker & Docker Compose (for containerized setup)
-- Groq API Key → [Get it here](https://console.groq.com/)
+- Gemini API Key → [Get it here](https://aistudio.google.com/apikey)
 
 ### 1. Clone the Repository
 
@@ -175,6 +175,8 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+> `requirements.txt` must include `google-genai`.
+
 ---
 
 ## ⚙️ Environment Variables
@@ -182,9 +184,9 @@ pip install -r requirements.txt
 Create a `.env` file in the root directory:
 
 ```env
-# Groq LLM
-GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=llama3-8b-8192
+# Gemini LLM
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.8-flash
 
 # Django
 SECRET_KEY=your_django_secret_key
@@ -361,7 +363,7 @@ contextiq/
 │       │   └── chunker.py          # Text chunking strategies
 │       │
 │       └── llm/                    # LLM interface
-│           ├── groq_client.py      # Groq API wrapper
+│           ├── gemini_client.py    # Gemini API wrapper
 │           └── prompt_builder.py   # Prompt templates
 │
 ├── frontend/                       # Static Frontend
@@ -423,7 +425,7 @@ contextiq/
 
 <div align="center">
 
-**Built with 🧠 RAG + ⚡ Groq + ❤️ Python**
+**Built with 🧠 RAG + ⚡ Gemini + ❤️ Python**
 
 *If this project helped you, please consider giving it a ⭐ — it means a lot!*
 
